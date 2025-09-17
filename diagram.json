@@ -1,0 +1,22 @@
+﻿{
+  "version": 1,
+  "author": "Davi Duarte",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 19.2, "left": 4.84, "attrs": {} },
+    { "type": "wokwi-potentiometer", "id": "pot1", "top": -49.3, "left": -163.4, "attrs": {} },
+    { "type": "wokwi-mpu6050", "id": "imu1", "top": 147.82, "left": 213.52, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "pot1:VCC", "esp:3V3", "red", [ "v28.8", "h76" ] ],
+    [ "pot1:SIG", "esp:34", "green", [ "v0" ] ],
+    [ "pot1:GND", "esp:GND.1", "black", [ "v0" ] ],
+    [ "imu1:VCC", "esp:3V3", "red", [ "v-144", "h-28.72" ] ],
+    [ "imu1:GND", "esp:GND.3", "black", [ "v0" ] ],
+    [ "imu1:SCL", "esp:22", "white", [ "v0" ] ],
+    [ "imu1:SDA", "esp:21", "orange", [ "v0" ] ]
+  ],
+  "dependencies": {}
+}
